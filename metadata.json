@@ -1,0 +1,6 @@
+{
+  "name": "Foundly – Smart Campus Lost & Found",
+  "description": "Campus community platform helping students report lost and found belongings, discover smart matches, and safely return items to their owners.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

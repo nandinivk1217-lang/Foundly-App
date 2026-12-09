@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student account profile linked to Firebase Authentication.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Student display name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "description": "Student email address (private PII).",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "name", "email", "createdAt", "updatedAt"]
+    },
+    "ItemReport": {
+      "title": "ItemReport",
+      "description": "Lost or found campus belonging report.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID of the item report.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the student who submitted the report.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Public display name of the reporting student.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "itemName": {
+          "type": "string",
+          "description": "Short descriptive title of the item.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Item category.",
+          "enum": [
+            "ID Card",
+            "Books",
+            "Electronics",
+            "Accessories",
+            "Bags",
+            "Keys",
+            "Other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "Non-sensitive visual and contextual description.",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "colour": {
+          "type": "string",
+          "description": "Primary colour of the item.",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "location": {
+          "type": "string",
+          "description": "Campus building or area where item was lost or found.",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "date": {
+          "type": "string",
+          "description": "Date lost or found in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "reportType": {
+          "type": "string",
+          "description": "Whether the item was lost or found.",
+          "enum": ["lost", "found"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional Firebase Storage or HTTPS image URL.",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the report.",
+          "enum": ["active", "recovered"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "ownerName",
+        "itemName",
+        "category",
+        "description",
+        "colour",
+        "location",
+        "date",
+        "reportType",
+        "imageUrl",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClaimRequest": {
+      "title": "ClaimRequest",
+      "description": "Private ownership claim submitted by a student for an active found item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID of the claim.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "description": "Referenced found item report ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemName": {
+          "type": "string",
+          "description": "Snapshot name of the claimed item.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "itemOwnerId": {
+          "type": "string",
+          "description": "UID of the student who reported the found item.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantId": {
+          "type": "string",
+          "description": "UID of the student submitting the claim.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantName": {
+          "type": "string",
+          "description": "Display name of the claimant.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "proofMessage": {
+          "type": "string",
+          "description": "Private identifying details proving ownership.",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "contactNote": {
+          "type": "string",
+          "description": "Private contact or campus pickup preference shared only with the finder.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "description": "Claim decision status.",
+          "enum": ["Pending", "Approved", "Rejected"]
+        },
+        "ownerResponseNote": {
+          "type": "string",
+          "description": "Private handoff instructions or decision note from the finder.",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "itemId",
+        "itemName",
+        "itemOwnerId",
+        "claimantId",
+        "claimantName",
+        "proofMessage",
+        "contactNote",
+        "status",
+        "ownerResponseNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles keyed by Firebase Auth UID."
+    },
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/ItemReport" },
+      "description": "Campus lost and found item reports."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/ClaimRequest" },
+      "description": "Ownership claim requests scoped strictly to claimant and found-item owner."
+    }
+  }
+}
